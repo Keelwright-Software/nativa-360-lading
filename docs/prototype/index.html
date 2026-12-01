@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nativa 360 · Macrobiótica en Pérez Zeledón</title>
+    <meta
+      name="description"
+      content="Vitaminas, suplementos, tés y cuidado personal en San Isidro. Pedí en línea y retirá en la tienda."
+    />
+    <meta name="theme-color" content="#0d3f9e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!--
+      Prototipo navegable de la landing de Nativa 360.
+      Sigue ../ui-spec.md y cubre HU-01 y HU-16 a HU-21 (../user-stories.md).
+      La rueda de ingredientes se gira arrastrando, con los botones o tocando un gajo.
+      Los datos son de ejemplo y las fotos son provisionales.
+      Estados de demostración: ?demo=error y ?demo=vacio.
+    -->
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="header" data-header>
+      <div class="header__inner container">
+        <a class="logo" href="#inicio" aria-label="Nativa 360, inicio">Nativa 360</a>
+        <nav class="nav" id="menu" aria-label="Secciones">
+          <a href="#destacados" data-section-link="destacados">Productos</a>
+          <a href="#novedades" data-section-link="novedades">Promociones</a>
+          <a href="#visitas" data-section-link="visitas">Visitas del doctor</a>
+          <a href="#visitanos">Cómo llegar</a>
+        </nav>
+        <a class="button button--light header__shop" href="#" data-store-link>Ver tienda</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          data-menu-toggle
+        >
+          Menú
+        </button>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <!-- HU-01: presentación · HU-17: WhatsApp · HU-19: ir a la tienda -->
+      <section class="hero" id="inicio">
+        <div class="hero__inner container">
+          <div class="hero__text">
+            <h1>Productos naturales en Pérez Zeledón</h1>
+            <p data-business="descripcion"></p>
+            <div class="actions">
+              <a class="button button--light" href="#" data-store-link>Ver tienda</a>
+              <a
+                class="button button--clear"
+                href="#"
+                target="_blank"
+                rel="noopener"
+                data-whatsapp-link
+              >
+                Escribinos por WhatsApp
+                <span class="visually-hidden">(abre en otra pestaña)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="wheel" role="group" aria-label="Rueda de ingredientes" data-wheel>
+          <img
+            class="wheel__disc"
+            data-photo="rueda"
+            data-wheel-disc
+            alt=""
+            width="1400"
+            height="1400"
+            draggable="false"
+          />
+          <div class="wheel__hub">
+            <div class="wheel__info" aria-live="polite">
+              <p class="wheel__name" data-wheel-name></p>
+              <p data-wheel-price></p>
+              <a href="#" data-wheel-link>Ver producto</a>
+            </div>
+            <div class="wheel__turn">
+              <button type="button" data-turn="-1" aria-label="Ingrediente anterior">←</button>
+              <button type="button" data-turn="1" aria-label="Ingrediente siguiente">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HU-01: dirección, teléfono, horario y mapa -->
+      <section class="visit" id="visitanos">
+        <div class="visit__grid container">
+          <div>
+            <h2>Cómo llegar</h2>
+            <p class="visit__address">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Municipalidad+de+P%C3%A9rez+Zeled%C3%B3n"
+                target="_blank"
+                rel="noopener"
+              >
+                <span data-business="direccion"></span>
+                <span class="visually-hidden">(abre Google Maps en otra pestaña)</span>
+              </a>
+            </p>
+          </div>
+          <div class="visit__panel">
+            <div data-hours hidden>
+              <h3>Horario</h3>
+              <p class="status" data-open-status></p>
+              <dl class="hours" data-hours-list></dl>
+            </div>
+            <div>
+              <h3>Teléfono</h3>
+              <p><a href="#" data-phone-link></a></p>
+            </div>
+            <div data-social-block>
+              <h3>Redes sociales</h3>
+              <ul class="social" aria-label="Redes sociales" data-social></ul>
+            </div>
+          </div>
+        </div>
+        <iframe
+          class="visit__map"
+          title="Mapa de la Municipalidad de Pérez Zeledón"
+          src="https://www.google.com/maps?q=Municipalidad+de+P%C3%A9rez+Zeled%C3%B3n&output=embed"
+          loading="lazy"
+        ></iframe>
+      </section>
+
+      <!-- HU-16: productos destacados -->
+      <section class="section container" id="destacados" data-section="destacados">
+        <div class="section__head">
+          <h2>Productos destacados</h2>
+          <a href="#" data-store-link>Ver todo el catálogo</a>
+        </div>
+        <div class="products" data-featured></div>
+      </section>
+
+      <!-- Categorías: cinco franjas que se abren al pasar por encima -->
+      <section class="section" aria-labelledby="titulo-categorias">
+        <h2 class="container" id="titulo-categorias">Cinco categorías en la tienda</h2>
+        <div class="strips" data-categories></div>
+      </section>
+
+      <!-- HU-21: promociones y eventos vigentes -->
+      <section class="news" id="novedades" data-section="novedades">
+        <div data-promo></div>
+        <div class="agenda container" data-events hidden>
+          <h2>Eventos en la tienda</h2>
+          <ul class="agenda__list" data-events-list></ul>
+        </div>
+      </section>
+
+      <!-- HU-20: próximas visitas del doctor -->
+      <section class="agenda container" id="visitas" data-section="visitas">
+        <h2>Visitas del doctor</h2>
+        <ul class="agenda__list" data-visits></ul>
+      </section>
+
+      <!-- Historia y fidelidad (SRS 1.3) -->
+      <section class="story" id="nosotros">
+        <img
+          data-photo="curcuma"
+          alt="Cuchara de madera con cúrcuma en polvo sobre una superficie negra"
+          width="1200"
+          height="900"
+          loading="lazy"
+        />
+        <div class="story__text">
+          <h2>La tienda de Santiago</h2>
+          <p>
+            Santiago Araya Alvarado abrió Nativa 360 en agosto de 2026. Aquí compran adultos
+            mayores, deportistas y gente que quiere comer y cuidarse mejor.
+          </p>
+          <dl>
+            <div>
+              <dt>Tarjeta de fidelidad</dt>
+              <dd>Cada compra suma y después se cambia por beneficios en la tienda.</dd>
+            </div>
+            <div>
+              <dt>Sorteos</dt>
+              <dd>Se anuncian en nuestras redes sociales.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__grid container">
+        <div>
+          <h2>Visitanos</h2>
+          <p data-business="direccion"></p>
+          <p><a href="#" data-phone-link></a></p>
+        </div>
+        <div>
+          <h2>Tienda en línea</h2>
+          <p><a href="#" data-store-link>Catálogo completo</a></p>
+          <p><a href="#destacados" data-section-link="destacados">Destacados</a></p>
+        </div>
+        <div data-social-block>
+          <h2>Redes sociales</h2>
+          <ul class="social" aria-label="Redes sociales" data-social></ul>
+        </div>
+        <div class="footer__legal">
+          <p>© <span data-year></span> Nativa 360</p>
+          <p><a href="#" data-credits-link>Créditos de las fotos</a></p>
+        </div>
+      </div>
+      <p class="footer__name" aria-hidden="true">Nativa 360</p>
+    </footer>
+
+    <!-- HU-17: WhatsApp fijo en celular -->
+    <a
+      class="whatsapp-float"
+      href="#"
+      target="_blank"
+      rel="noopener"
+      aria-label="WhatsApp: escribinos (abre en otra pestaña)"
+      data-whatsapp-link
+    >
+      WhatsApp
+    </a>
+
+    <script src="app.js"></script>
+  </body>
+</html>
